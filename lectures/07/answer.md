@@ -4,23 +4,27 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
-```text
+ # aws_iam_role_policy_attachment.chat_lambda_basic will be created
+  + resource "aws_iam_role_policy_attachment" "chat_lambda_basic" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      + role       = "simplechat-chat-lambda-role"
+    }
 
-```
-
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`："E1PTQFQ7ORBD77"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
-```text
-
-```
+Using model: us.amazon.nova-lite-v1:0
+Bedrock response: {"output": {"message": {"content": [{"text": "Amazon S3は、オブジェクトストレージサービスであり、大量のデータを保存し、保護し、長期的に保管するための手段を提供します。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 13, "outputTokens": 35, "totalTokens": 48, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+REPORT RequestId: d552ab10-8e9f-4ea7-980d-f0380d1b9268    Duration: 4466.25 ms Billed Duration: 4782 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 314.94 ms
 
 - 気づき・疑問：
+CLIからの直接呼び出しは日次制限で失敗したが、チャット画面からは回答を取得できた。認証なしのAPI呼び出しでは想定どおり401が返り、ログイン後の質問はLambdaのログで処理を確認できた。
 
 ## 宿題
 
